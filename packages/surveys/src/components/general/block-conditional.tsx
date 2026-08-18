@@ -33,7 +33,11 @@ const FOCUSABLE_CONTROL_SELECTOR = [
 
 /**
  * Focuses the first interactive control inside `root`. With `preferInvalid`,
- * controls flagged aria-invalid win, and scrolling is left to the caller.
+ * controls flagged aria-invalid win.
+ *
+ * preventScroll is always set: this runs when a card mounts, and the first
+ * focusable control can sit below long content (e.g. a CTA's Next button).
+ * Focusing it must not scroll respondents past text they haven't read (#8787).
  */
 const focusFirstControl = (root: HTMLElement, preferInvalid = false): void => {
   const invalidTarget = preferInvalid
@@ -42,7 +46,7 @@ const focusFirstControl = (root: HTMLElement, preferInvalid = false): void => {
       )
     : null;
   const target = invalidTarget ?? root.querySelector<HTMLElement>(FOCUSABLE_CONTROL_SELECTOR);
-  target?.focus({ preventScroll: preferInvalid });
+  target?.focus({ preventScroll: true });
 };
 
 interface BlockConditionalProps {

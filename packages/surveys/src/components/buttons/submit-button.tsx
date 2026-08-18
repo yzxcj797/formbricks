@@ -76,7 +76,10 @@ export function SubmitButton({
   useEffect(() => {
     if (buttonRef.current && focus) {
       setTimeout(() => {
-        buttonRef.current?.focus();
+        // preventScroll: this button often sits below long card content (welcome
+        // cards, CTA questions). Focusing it must not scroll respondents past the
+        // text they haven't read yet (#8787).
+        buttonRef.current?.focus({ preventScroll: true });
       }, 200);
     }
   }, [focus]);
@@ -89,7 +92,6 @@ export function SubmitButton({
       ref={buttonRef}
       type={type}
       tabIndex={tabIndex}
-      autoFocus={focus}
       onClick={onClick}
       disabled={disabled}>
       {buttonLabel || (isLastQuestion ? t("common.finish") : t("common.next"))}
